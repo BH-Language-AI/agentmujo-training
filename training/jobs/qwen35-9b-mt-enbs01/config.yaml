@@ -3,6 +3,7 @@ data_file: data/train.jsonl
 dataset: BH-Language-AI/bs-lang-mt-enbs-v01
 dataset_revision: main
 eval_file: hf://datasets/BH-Language-AI/bs-lang-mt-enbs-v01@main/data/val.jsonl
+eval_steps: 500
 experiment_id: qwen35-9b-mt-enbs01
 gradient_accumulation_steps: 4
 gradient_checkpointing: true
@@ -22,7 +23,8 @@ model_revision: c20223623576
 num_train_epochs: 1
 optim: paged_adamw_8bit
 output_dir: /scratch/project_465003647/agentmujo/outputs/9b-mt-enbs01
-per_device_train_batch_size: 1
+packing: true
+per_device_train_batch_size: 2
 save_steps: 500
 save_total_limit: 2
 seed: 37
