@@ -48,8 +48,15 @@ def main() -> None:
     prompts, srcs, refs = [], [], []
     for r in rows:
         msgs = r["messages"]
-        prompts.append(tok.apply_chat_template(
-            msgs[:-1], tokenize=False, add_generation_prompt=True))
+        try:
+            p = tok.apply_chat_template(
+                msgs[:-1], tokenize=False, add_generation_prompt=True,
+                enable_thinking=False)
+        except Exception:
+            p = tok.apply_chat_template(
+                msgs[:-1], tokenize=False,
+                add_generation_prompt=True) + "<think>\n\n</think>\n\n"
+        prompts.append(p)
         refs.append(msgs[-1]["content"])
         srcs.append(msgs[-2]["content"].split("\n", 1)[-1])
     import torch
