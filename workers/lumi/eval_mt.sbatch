@@ -21,6 +21,7 @@ export PYLIBS=/scratch/project_465003647/agentmujo/pylibs
 export SINGULARITYENV_HF_HUB_CACHE=/scratch/project_465003647/agentmujo/hfcache
 export SINGULARITYENV_PYTHONPATH="$PYLIBS:/repo/src"
 REPO=/scratch/project_465003647/agentmujo/repo
+mkdir -p "$(dirname "$OUT")"
 cd "$REPO" && git pull -q 2>/dev/null || true
 srun --unbuffered singularity exec -B "$REPO:/repo" -B /scratch:/scratch "$SIF" \
   python -u /repo/workers/lumi/eval_mt.py "$ADAPTER" "$OUT" "$MAXN"
