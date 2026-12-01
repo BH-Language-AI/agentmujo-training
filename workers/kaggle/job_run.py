@@ -276,7 +276,10 @@ def _train_lora(cfg: dict, out: Path) -> dict:
         trainer = SFTTrainer(model=model, args=args, train_dataset=ds,
                              eval_dataset=eval_ds,
                              peft_config=peft_cfg, processing_class=tok)
-    except TypeError:  # starije TRL verzije: tokenizer= umjesto processing_class=
+    except TypeError as e1:  # starije TRL verzije: tokenizer= umjesto processing_class=
+        import traceback as _tb
+        print(f"WARN: processing_class neuspješan ({e1}) — pravi uzrok:")
+        _tb.print_exception(e1)
         trainer = SFTTrainer(model=model, args=args, train_dataset=ds,
                              eval_dataset=eval_ds,
                              peft_config=peft_cfg, tokenizer=tok)
@@ -374,7 +377,10 @@ def _train_full(cfg: dict, out: Path) -> dict:
     try:
         trainer = SFTTrainer(model=model, args=args, train_dataset=ds,
                              eval_dataset=eval_ds, processing_class=tok)
-    except TypeError:
+    except TypeError as e1:
+        import traceback as _tb
+        print(f"WARN: processing_class neuspješan ({e1}) — pravi uzrok:")
+        _tb.print_exception(e1)
         trainer = SFTTrainer(model=model, args=args, train_dataset=ds,
                              eval_dataset=eval_ds, tokenizer=tok)
     trainer.train(resume_from_checkpoint=cfg.get("resume_from_checkpoint"))
