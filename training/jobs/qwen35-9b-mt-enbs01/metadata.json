@@ -1,0 +1,1 @@
+{"base_model": "Qwen/Qwen3.5-9B", "base_revision": "c20223623576", "created_at": "2026-12-01T00:00:00+00:00", "dataset": "BH-Language-AI/bs-lang-mt-enbs-v01", "dataset_revision": "main", "job_id": "qwen35-9b-mt-enbs01", "status": "created", "training_config": "training/jobs/qwen35-9b-mt-enbs01/config.yaml", "worker": "lumi"}

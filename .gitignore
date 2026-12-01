@@ -31,6 +31,8 @@ datasets/canonical/*
 !datasets/canonical/.gitkeep
 datasets/canonical/bosnian_core_v0.2.jsonl
 datasets/canonical/bosnian_core_v0.3.jsonl
+datasets/mt-enbs-v01/data/*
+!datasets/mt-enbs-v01/README.md
 datasets/splits/joint_train_v0.39.jsonl
 datasets/splits/joint_train_v0.4*.jsonl
 datasets/splits/joint_v0.39/
