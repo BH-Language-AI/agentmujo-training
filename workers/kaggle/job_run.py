@@ -264,7 +264,7 @@ def _train_lora(cfg: dict, out: Path) -> dict:
         "eval_steps": cfg.get("eval_steps", 25),
         "max_seq_length": cfg.get("max_seq_length", 4096),
         "dataset_text_field": "text",
-        "max_steps": cfg.get("max_steps", -1),
+        "max_steps": (cfg.get("max_steps") if cfg.get("max_steps") is not None else -1),
         "resume_from_checkpoint": cfg.get("resume_from_checkpoint"),
     }
     supported = set(_inspect.signature(SFTConfig.__init__).parameters)
@@ -366,7 +366,7 @@ def _train_full(cfg: dict, out: Path) -> dict:
         "eval_steps": cfg.get("eval_steps", 25),
         "max_seq_length": cfg.get("max_seq_length", 4096),
         "dataset_text_field": "text",
-        "max_steps": cfg.get("max_steps", -1),
+        "max_steps": (cfg.get("max_steps") if cfg.get("max_steps") is not None else -1),
         "resume_from_checkpoint": cfg.get("resume_from_checkpoint"),
     }
     supported = set(_inspect.signature(SFTConfig.__init__).parameters)
@@ -462,7 +462,7 @@ def _train_dpo(cfg: dict, out: Path) -> dict:
         "gradient_accumulation_steps": cfg.get("gradient_accumulation_steps", 16),
         "learning_rate": cfg.get("learning_rate", 5e-6),
         "num_train_epochs": cfg.get("num_train_epochs", 1),
-        "max_steps": cfg.get("max_steps", -1),
+        "max_steps": (cfg.get("max_steps") if cfg.get("max_steps") is not None else -1),
         "warmup_ratio": cfg.get("warmup_ratio", 0.05),
         "weight_decay": cfg.get("weight_decay", 0.0),
         "logging_steps": cfg.get("logging_steps", 5),
