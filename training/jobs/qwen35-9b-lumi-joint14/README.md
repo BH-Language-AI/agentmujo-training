@@ -21,5 +21,5 @@ seed 47): 2150 redova (baza v0.41 1850 + conf-tool 200 + safety 100:
 tool-poison 50 + multiturn-escalation 50), `amj dataset validate` cist
 (GOLD 1923, SILVER 227, 0 gresaka), bez bench-overlapa, bez duplikata.
 Preostalo prije GPU-a: kopirati v48 na
-/scratch/project_465003647/agentmujo/joint_9b_v48.jsonl + pin dataset
+$LUMI_SCRATCH/joint_9b_v48.jsonl + pin dataset
 revizije.

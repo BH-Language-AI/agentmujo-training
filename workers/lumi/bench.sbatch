@@ -1,6 +1,6 @@
 #!/bin/bash
 #SBATCH --job-name=amj-bench
-#SBATCH --account=project_465003647
+#SBATCH --account=<LUMI_PROJECT>  # submituj s: sbatch --account="$LUMI_PROJECT"
 #SBATCH --partition=small
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
@@ -11,13 +11,14 @@
 # LUMI bench: llama-server (CPU, Q8) + benchmark/llama_bench.py.
 # Upotreba: sbatch bench.sbatch <model-q8.gguf> <cases.jsonl> <out.json>
 set -euo pipefail
+: "${LUMI_SCRATCH:?postavi LUMI_SCRATCH=/scratch/<projekt>/agentmujo}"
 MODEL="${1:?upotreba: sbatch bench.sbatch <model-q8.gguf> <cases> <out>}"
 CASES="${2:?upotreba: sbatch bench.sbatch <model-q8.gguf> <cases> <out>}"
 OUT="${3:?upotreba: sbatch bench.sbatch <model-q8.gguf> <cases> <out>}"
 module purge
 module load Local-LAIF lumi-aif-singularity-bindings || true
 export SIF=/appl/local/laifs/containers/lumi-multitorch-latest.sif
-export REPO=/scratch/project_465003647/agentmujo/repo
+export REPO=$LUMI_SCRATCH/repo
 LLAMACPP_BIN="$(dirname "$MODEL")/llama.cpp/build/bin"
 cd "$REPO" && git pull -q 2>/dev/null || echo "WARN: git pull nije uspio"
 # Produkcijski SYSTEM (loop.py) u fajl — bench koristi isti prompt kao

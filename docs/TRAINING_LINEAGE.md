@@ -545,7 +545,7 @@ vs 4b03 0.7 vs v05-2B 0.633).
 
 ## 9B GOLD-03 na LUMI (MI250X, ROCm 7.2) — prvi LUMI trening GOTOV (2026-11-08)
 
-Worker: Oracle skok (agentmujo_pro key) + ~/lumi.sh wrapper + ROCm kontejner
+Worker: interni skočni čvor (ključ i wrapper skripta su lokalni, nisu u gitu) + ROCm kontejner
 lumi-multitorch-latest.sif (torch 2.11+rocm7.2). Pylibs pip --target
 (transformers 5.19.0/tr1.14.2/peft 0.21.2/accelerate 1.15.0/datasets 5.1.0);
 PyPI torch SE BRISE iz pylibs (shadowao ROCm) + ROCm guard. Smoke 20 uzoraka:

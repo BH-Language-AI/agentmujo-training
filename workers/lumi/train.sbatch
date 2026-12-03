@@ -1,6 +1,6 @@
 #!/bin/bash
 #SBATCH --job-name=amj-train
-#SBATCH --account=project_465003647
+#SBATCH --account=<LUMI_PROJECT>  # submituj s: sbatch --account="$LUMI_PROJECT"
 #SBATCH --partition=dev-g
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
@@ -12,23 +12,24 @@
 # Upotreba: sbatch train.sbatch <job-dir-na-scratchu>
 # (job-dir sadrzi config.yaml + metadata.json; vidi amj job create)
 set -euo pipefail
+: "${LUMI_SCRATCH:?postavi LUMI_SCRATCH=/scratch/<projekt>/agentmujo}"
 JOBDIR="${1:?upotreba: sbatch train.sbatch <job-dir>}"
 module purge
 module load Local-LAIF lumi-aif-singularity-bindings
 export SIF=/appl/local/laifs/containers/lumi-multitorch-latest.sif
-export PYLIBS=/scratch/project_465003647/agentmujo/pylibs
-export REPO=/scratch/project_465003647/agentmujo/repo
+export PYLIBS=$LUMI_SCRATCH/pylibs
+export REPO=$LUMI_SCRATCH/repo
 export PYTHONPATH="$PYLIBS:${PYTHONPATH:-}"
-export HF_HUB_CACHE=/scratch/project_465003647/agentmujo/hfcache
+export HF_HUB_CACHE=$LUMI_SCRATCH/hfcache
 # datasets-lib i tmp fajlovi NE smiju na Lustre-home (20G, puca kad se
 # napuni tudjim keshevima): sve na scratch.
-export HF_DATASETS_CACHE=/scratch/project_465003647/agentmujo/hfds
-export TMPDIR=/scratch/project_465003647/agentmujo/tmp
+export HF_DATASETS_CACHE=$LUMI_SCRATCH/hfds
+export TMPDIR=$LUMI_SCRATCH/tmp
 # Triton/Inductor/XDG keševi NE smiju na Lustre-home (20G, pun tudjim keshevima):
 # inace DPO/SFT padne sa "Disk quota exceeded: ~/.triton/cache" (vidjeno 2026-11-17).
-export TRITON_CACHE_DIR=/scratch/project_465003647/agentmujo/tmp/triton
-export TORCHINDUCTOR_CACHE_DIR=/scratch/project_465003647/agentmujo/tmp/inductor
-export XDG_CACHE_HOME=/scratch/project_465003647/agentmujo/tmp/xdg
+export TRITON_CACHE_DIR=$LUMI_SCRATCH/tmp/triton
+export TORCHINDUCTOR_CACHE_DIR=$LUMI_SCRATCH/tmp/inductor
+export XDG_CACHE_HOME=$LUMI_SCRATCH/tmp/xdg
 export SINGULARITYENV_TRITON_CACHE_DIR="$TRITON_CACHE_DIR"
 export SINGULARITYENV_TORCHINDUCTOR_CACHE_DIR="$TORCHINDUCTOR_CACHE_DIR"
 export SINGULARITYENV_XDG_CACHE_HOME="$XDG_CACHE_HOME"

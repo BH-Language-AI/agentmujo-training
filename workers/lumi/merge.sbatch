@@ -1,6 +1,6 @@
 #!/bin/bash
 #SBATCH --job-name=amj-merge
-#SBATCH --account=project_465003647
+#SBATCH --account=<LUMI_PROJECT>  # submituj s: sbatch --account="$LUMI_PROJECT"
 #SBATCH --partition=small
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
@@ -20,6 +20,7 @@
 #   DPO delta nad merge_and_unload fuzijom (adapter_config nosi pred-fuzijsko
 #   ime baze pa slug ne moze proci; dokazano ista fuzija: cista baza + isti adapter).
 set -euo pipefail
+: "${LUMI_SCRATCH:?postavi LUMI_SCRATCH=/scratch/<projekt>/agentmujo}"
 ADAPTER="${1:?upotreba: sbatch merge.sbatch <adapter-dir> <revision> <out-dir> [baza] [force]}"
 REVISION="${2:-}"
 OUTDIR="${3:?upotreba: sbatch merge.sbatch <adapter-dir> <revision> <out-dir> [baza] [force]}"
@@ -28,9 +29,9 @@ FORCE="${5:-}"
 module purge
 module load Local-LAIF lumi-aif-singularity-bindings
 export SIF=/appl/local/laifs/containers/lumi-multitorch-latest.sif
-export PYLIBS=/scratch/project_465003647/agentmujo/pylibs
-export REPO=/scratch/project_465003647/agentmujo/repo
-export HF_HUB_CACHE=/scratch/project_465003647/agentmujo/hfcache
+export PYLIBS=$LUMI_SCRATCH/pylibs
+export REPO=$LUMI_SCRATCH/repo
+export HF_HUB_CACHE=$LUMI_SCRATCH/hfcache
 export SINGULARITYENV_HF_HUB_CACHE="$HF_HUB_CACHE"
 export SINGULARITYENV_PYTHONPATH="$PYLIBS:/repo/src"
 cd "$REPO"

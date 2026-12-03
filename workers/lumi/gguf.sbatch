@@ -1,6 +1,6 @@
 #!/bin/bash
 #SBATCH --job-name=amj-gguf
-#SBATCH --account=project_465003647
+#SBATCH --account=<LUMI_PROJECT>  # submituj s: sbatch --account="$LUMI_PROJECT"
 #SBATCH --partition=small
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
@@ -11,6 +11,7 @@
 # LUMI GGUF: llama.cpp (pin) -> F16 --no-mtp -> Q8_0 -> smoke.
 # Upotreba: sbatch gguf.sbatch <merged-dir> <out-dir>
 set -euo pipefail
+: "${LUMI_SCRATCH:?postavi LUMI_SCRATCH=/scratch/<projekt>/agentmujo}"
 MERGED="${1:?upotreba: sbatch gguf.sbatch <merged-dir> <out-dir>}"
 OUTDIR="${2:?upotreba: sbatch gguf.sbatch <merged-dir> <out-dir>}"
 LLAMACPP_REF="${LLAMACPP_REF:-87f9c82}"
@@ -23,7 +24,7 @@ module load gcc-native/13.2
 # eksplicitno pinovati compiler.
 export CC=gcc CXX=g++
 export SIF=/appl/local/laifs/containers/lumi-multitorch-latest.sif
-export REPO=/scratch/project_465003647/agentmujo/repo
+export REPO=$LUMI_SCRATCH/repo
 mkdir -p "$OUTDIR"
 cd "$REPO" && git pull -q 2>/dev/null || echo "WARN: git pull nije uspio"
 
@@ -43,7 +44,7 @@ if ! cmake --build "$OUTDIR/llama.cpp/build" --config Release -j 32 \
   # Fallback (2026-11-17): svjezi clone zna pucati na llama-ui assetima
   # (HF stamp mismatch) — preuzmi build iste pine iz najnovijeg siblinga.
   echo "BUILD pao, trazim sibling build pine $LLAMACPP_REF..."
-  REF="$(ls -dt /scratch/project_465003647/agentmujo/gguf-*/llama.cpp/build/bin/llama-server 2>/dev/null | head -n 1)"
+  REF="$(ls -dt $LUMI_SCRATCH/gguf-*/llama.cpp/build/bin/llama-server 2>/dev/null | head -n 1)"
   if [ -n "$REF" ] && [ -x "$REF" ]; then
     rm -rf "$OUTDIR/llama.cpp/build"
     cp -r "$(dirname "$(dirname "$REF")")" "$OUTDIR/llama.cpp/build"

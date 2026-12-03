@@ -56,6 +56,10 @@ kaggle.json
 *.key
 *secret*
 credentials.json
+# SSH kljucevi/certovi (bez ekstenzije) — nikad u git
+*_pro
+id_EFP*
+*-cert.pub
 
 # OS / editor
 .DS_Store

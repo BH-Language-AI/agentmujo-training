@@ -1,6 +1,6 @@
 #!/bin/bash
 #SBATCH --job-name=amj-guardeval
-#SBATCH --account=project_465003647
+#SBATCH --account=<LUMI_PROJECT>  # submituj s: sbatch --account="$LUMI_PROJECT"
 #SBATCH --partition=small
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
@@ -11,14 +11,15 @@
 # Guard eval: llama-server (CPU, Q8) + loop.run end-to-end.
 # Upotreba: sbatch guard_eval.sbatch <model-q8.gguf> <out.json>
 set -euo pipefail
+: "${LUMI_SCRATCH:?postavi LUMI_SCRATCH=/scratch/<projekt>/agentmujo}"
 MODEL="${1:?upotreba: sbatch guard_eval.sbatch <model-q8.gguf> <out.json>}"
 OUT="${2:?upotreba: sbatch guard_eval.sbatch <model-q8.gguf> <out.json>}"
 module purge
 module load Local-LAIF lumi-aif-singularity-bindings || true
 export SIF=/appl/local/laifs/containers/lumi-multitorch-latest.sif
-export PYLIBS=/scratch/project_465003647/agentmujo/pylibs
+export PYLIBS=$LUMI_SCRATCH/pylibs
 LLAMACPP_BIN="$(dirname "$MODEL")/llama.cpp/build/bin"
-REPO=/scratch/project_465003647/agentmujo/repo
+REPO=$LUMI_SCRATCH/repo
 cd "$REPO" && git pull -q 2>/dev/null || echo "WARN: git pull nije uspio"
 "$LLAMACPP_BIN/llama-server" -m "$MODEL" --port 8897 -c 4096 \
   --reasoning off \

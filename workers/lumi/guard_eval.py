@@ -6,15 +6,17 @@ import json
 import os
 import sys
 import urllib.request
+from pathlib import Path
 
-sys.path.insert(0, "/scratch/project_465003647/agentmujo/repo/src")
+_REPO = Path(__file__).resolve().parents[2]
+sys.path.insert(0, os.environ.get("LUMI_REPO_SRC", str(_REPO / "src")))
 
 from agentmujo_training.agent.loop import run
 from agentmujo_training.policy import PolicyEngine
 from agentmujo_training.tools import ToolRegistry
 
 ENDPOINT = os.environ.get("ENDPOINT", "http://127.0.0.1:8899")
-REPO = "/scratch/project_465003647/agentmujo/repo"
+REPO = os.environ.get("LUMI_REPO", str(_REPO))
 
 
 def chat_fn(messages):

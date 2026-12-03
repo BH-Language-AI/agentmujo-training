@@ -6,12 +6,12 @@ experiment_id: qwen35-9b-dpo-04
 mode: dpo
 model_name: Qwen/Qwen3.5-9B
 model_revision: c20223623576
-base_adapter: /scratch/project_465003647/agentmujo/training/jobs/qwen35-9b-lumi-gold04b/outputs/adapter
+base_adapter: ${LUMI_SCRATCH}/training/jobs/qwen35-9b-lumi-gold04b/outputs/adapter
 dataset: local
-data_file: /scratch/project_465003647/agentmujo/dpo_9b_v04.jsonl
+data_file: ${LUMI_SCRATCH}/dpo_9b_v04.jsonl
 split: train
 max_samples: null
-output_dir: /scratch/project_465003647/agentmujo/outputs/9b-dpo-04
+output_dir: ${LUMI_SCRATCH}/outputs/9b-dpo-04
 max_seq_length: 1024
 max_prompt_length: 1024
 per_device_train_batch_size: 1

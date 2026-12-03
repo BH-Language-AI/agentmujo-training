@@ -6,8 +6,10 @@ import json
 import os
 import sys
 import torch
+from pathlib import Path
 
-sys.path.insert(0, "/scratch/project_465003647/agentmujo/repo/src")
+_REPO = Path(__file__).resolve().parents[2]
+sys.path.insert(0, os.environ.get("LUMI_REPO_SRC", str(_REPO / "src")))
 
 from transformers import AutoModelForCausalLM, AutoTokenizer
 from peft import PeftModel

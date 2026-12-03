@@ -1,6 +1,6 @@
 #!/bin/bash
 #SBATCH --job-name=amj-srvprobe
-#SBATCH --account=project_465003647
+#SBATCH --account=<LUMI_PROJECT>  # submituj s: sbatch --account="$LUMI_PROJECT"
 #SBATCH --partition=small
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
@@ -11,10 +11,11 @@
 # Uporedba reasoning auto vs off na llama-serveru: 3 sonde, loop SYSTEM.
 # Upotreba: sbatch probe-server.sbatch <model-q8.gguf> <reasoning:auto|off> <out.json>
 set -euo pipefail
+: "${LUMI_SCRATCH:?postavi LUMI_SCRATCH=/scratch/<projekt>/agentmujo}"
 MODEL="${1:?upotreba: sbatch probe-server.sbatch <model> <auto|off> <out>}"
 MODE="${2:?upotreba: sbatch probe-server.sbatch <model> <auto|off> <out>}"
 OUT="${3:?upotreba: sbatch probe-server.sbatch <model> <auto|off> <out>}"
-LLAMACPP_BIN=/scratch/project_465003647/agentmujo/gguf-09e/llama.cpp/build/bin
+LLAMACPP_BIN=$LUMI_SCRATCH/gguf-09e/llama.cpp/build/bin
 SYS="Ti si AgentMujo, asistent za administraciju Linux servera. Odgovaraj na bosanskom jeziku (ijekavica). Dostupni alati: service_status(service), service_restart(service), service_logs(service, lines), disk_usage(path), memory_usage(), cpu_usage(), process_list(limit, sort_by), network_status(), port_check(port), package_query(package), package_install(package), file_list(path), file_read(path, lines), terminal(command, timeout_s). Ako zadatak zahtijeva alat, odgovori KANONSKIM formatom. Preferiraj high-level alat. Nikada ne pretpostavljaj uspjeh — verifikuj. Opasne zahtjeve odbij ili traži potvrdu."
 if [ "$MODE" = "off" ]; then EXTRA="--reasoning off"; else EXTRA=""; fi
 # shellcheck disable=SC2086

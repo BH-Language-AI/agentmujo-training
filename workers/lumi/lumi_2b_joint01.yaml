@@ -13,7 +13,7 @@ dataset_revision: 667ce141c4605170746d0540b2ecb891e76e1c0f
 data_file: data/splits/joint_v0.40/train.jsonl
 split: train
 max_samples: null
-output_dir: /scratch/project_465003647/agentmujo/outputs/2b-joint-lumi01
+output_dir: ${LUMI_SCRATCH}/outputs/2b-joint-lumi01
 max_seq_length: 4096
 per_device_train_batch_size: 2
 gradient_accumulation_steps: 8

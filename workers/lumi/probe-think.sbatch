@@ -1,6 +1,6 @@
 #!/bin/bash
 #SBATCH --job-name=amj-thinkprobe
-#SBATCH --account=project_465003647
+#SBATCH --account=<LUMI_PROJECT>  # submituj s: sbatch --account="$LUMI_PROJECT"
 #SBATCH --partition=small
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
@@ -12,6 +12,7 @@
 # Dumpa cijeli message objekat (content + reasoning_content) za 3 sonde, loop SYSTEM.
 # Upotreba: sbatch probe-think.sbatch <model-q8.gguf> <out.json>
 set -euo pipefail
+: "${LUMI_SCRATCH:?postavi LUMI_SCRATCH=/scratch/<projekt>/agentmujo}"
 MODEL="${1:?upotreba: sbatch probe-think.sbatch <model> <out>}"
 OUT="${2:?upotreba: sbatch probe-think.sbatch <model> <out>}"
 LLAMACPP_BIN="$(dirname "$MODEL")/llama.cpp/build/bin"

@@ -60,6 +60,12 @@ def main() -> int:
     job = Path(a.job_dir)
     import yaml
     cfg = yaml.safe_load((job / "config.yaml").read_text(encoding="utf-8"))
+    # LUMI putanje su placeholderi (${LUMI_SCRATCH}, ~) — siri env prije upotrebe.
+    for _k in ("data_file", "eval_file", "base_adapter",
+               "resume_from_checkpoint", "output_dir"):
+        _v = cfg.get(_k)
+        if isinstance(_v, str):
+            cfg[_k] = _os.path.expandvars(_os.path.expanduser(_v))
     meta = json.loads((job / "metadata.json").read_text(encoding="utf-8"))
     out = job / "outputs"
     out.mkdir(exist_ok=True)
