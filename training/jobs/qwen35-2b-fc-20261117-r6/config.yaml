@@ -3,7 +3,7 @@
 mode: sft
 model_name: alphaedge-ai/Qwen3.5-2B-bos-32768
 model_revision: 2f89b8332c352d01adebd88bba5d8a2f7adf8bd6
-dataset: shaban2024/agentmujo-function-calling
+dataset: admiragic/bs-agent-function-calling-v01
 dataset_revision: e365fe29950e933d6afe585fa4ba1721edd278bc  # OBAVEZNO pinovati SHA iz configs/datasets.yaml prije runa
 split: train
 max_samples: null      # cijeli train split (99)

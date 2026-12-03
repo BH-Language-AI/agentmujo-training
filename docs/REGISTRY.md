@@ -4,14 +4,14 @@
 
 | Job | Baza/adapter | Dataset | Loss | Status |
 |---|---|---|---|---|
-| qwen35-2b-dpo-20261117 | adapter: ...hf://shaban2024/qwen35-2b-fc-r6-adapter | agentmujo-dpo-01 | - | created |
+| qwen35-2b-dpo-20261117 | adapter: ...hf://admiragic/qwen35-2b-fc-r6-adapter | agentmujo-dpo-01 | - | created |
 | qwen35-2b-fc-20261116 | Qwen3.5-2B-bos-32768 | agentmujo-function-calling | - | created |
 | qwen35-2b-fc-20261116-r2 | Qwen3.5-2B-bos-32768 | agentmujo-function-calling | - | created |
 | qwen35-2b-fc-20261116-r3 | Qwen3.5-2B-bos-32768 | agentmujo-function-calling | - | created |
 | qwen35-2b-fc-20261117-r4 | Qwen3.5-2B-bos-32768 | agentmujo-function-calling | - | created |
 | qwen35-2b-fc-20261117-r5 | Qwen3.5-2B-bos-32768 | agentmujo-function-calling | - | created |
 | qwen35-2b-fc-20261117-r6 | Qwen3.5-2B-bos-32768 | agentmujo-function-calling | 0.584 | done |
-| qwen35-2b-lumi-dpo01 | adapter: ...hf://shaban2024/qwen35-2b-fc-r6-adapter | local | 0.238 | done |
+| qwen35-2b-lumi-dpo01 | adapter: ...hf://admiragic/qwen35-2b-fc-r6-adapter | local | 0.238 | done |
 | qwen35-2b-lumi-gold01 | adapter: ...null | local | - | created |
 | qwen35-2b-lumi-joint01 | adapter: ...null | agentmujo-joint-01 | - | created |
 | qwen35-2b-smoke-20261116 | Qwen3.5-2B-bos-32768 | agentmujo-function-calling | - | created |

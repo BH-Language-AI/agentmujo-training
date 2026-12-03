@@ -4,7 +4,7 @@ mode: sft
 model_name: Qwen/Qwen3.5-9B
 model_revision: c20223623576
 base_adapter: /kaggle/input/notebooks/admiragic/qwen35-9b-joint03/agentmujo-training/training/jobs/qwen35-9b-jt03-20261001-kaggle53/outputs/adapter
-dataset: shaban2024/agentmujo-joint-01
+dataset: admiragic/bs-agent-joint-v01
 dataset_revision: 3dc4ae672199  # joint_train_v0.32, cist, 1191
 data_file: data/joint_train_v0.32.jsonl
 split: train
@@ -29,5 +29,5 @@ target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
 loss_type: nll
 seed: 37
 resume_from_checkpoint: null
-eval_file: hf://datasets/shaban2024/agentmujo-function-calling@09c6fb55cc9e9ba0b3d3c167b5b643800544f22e/splits/valid.jsonl
+eval_file: hf://datasets/admiragic/bs-agent-function-calling-v01@09c6fb55cc9e9ba0b3d3c167b5b643800544f22e/splits/valid.jsonl
 eval_steps: 15

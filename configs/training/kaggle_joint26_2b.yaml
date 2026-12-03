@@ -8,7 +8,7 @@ mode: sft
 model_name: alphaedge-ai/Qwen3.5-2B-bos-32768
 model_revision: 2f89b8332c352d01adebd88bba5d8a2f7adf8bd6
 base_adapter: null
-dataset: shaban2024/agentmujo-joint-01
+dataset: admiragic/bs-agent-joint-v01
 dataset_revision: 578c87fbe4c389520f75b84254e46a3c9cb5f43f  # joint v0.40, 2026-11-02
 data_file: data/splits/joint_v0.40/train.jsonl  # 60303
 split: train
@@ -33,5 +33,5 @@ target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
 loss_type: nll
 seed: 34
 resume_from_checkpoint: null
-eval_file: hf://datasets/shaban2024/agentmujo-joint-01@578c87fbe4c389520f75b84254e46a3c9cb5f43f/data/splits/joint_v0.40/valid.jsonl  # 3350
+eval_file: hf://datasets/admiragic/bs-agent-joint-v01@578c87fbe4c389520f75b84254e46a3c9cb5f43f/data/splits/joint_v0.40/valid.jsonl  # 3350
 eval_steps: 200

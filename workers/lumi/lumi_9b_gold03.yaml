@@ -35,5 +35,5 @@ optim: paged_adamw_8bit
 loss_type: nll
 seed: 37
 resume_from_checkpoint: null
-eval_file: hf://datasets/shaban2024/agentmujo-joint-01@667ce141c4605170746d0540b2ecb891e76e1c0f/data/splits/joint_v0.40/valid.jsonl
+eval_file: hf://datasets/admiragic/bs-agent-joint-v01@667ce141c4605170746d0540b2ecb891e76e1c0f/data/splits/joint_v0.40/valid.jsonl
 eval_steps: 128

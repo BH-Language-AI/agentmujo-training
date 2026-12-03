@@ -54,7 +54,7 @@ sources:
     access: restricted
     status: pending
     categories: [bosnian-language]
-    notes: "Licenca dozvoljava trening uz atribuciju, ali pristup je gated pa ingestija STOJI dok se ne prihvate uvjeti. bs podkorpus je sićušan: 1237 dokumenata / 39768 tokena -> ocekivano tek stotine redova, CAP 100k nedostižan. Skripta scripts/ingest_culturax_bc_v04.py spremna; source string nosi licencu. Pristup: gated (potreban prihvat uvjeta na HF stranici + login; provjereno 2026-11-02: nalog shaban2024 nema pristup)."
+    notes: "Licenca dozvoljava trening uz atribuciju, ali pristup je gated pa ingestija STOJI dok se ne prihvate uvjeti. bs podkorpus je sićušan: 1237 dokumenata / 39768 tokena -> ocekivano tek stotine redova, CAP 100k nedostižan. Skripta scripts/ingest_culturax_bc_v04.py spremna; source string nosi licencu. Pristup: gated (potreban prihvat uvjeta na HF stranici + login; provjereno 2026-11-02: nalog admiragic nema pristup)."
   - id: opus
     name: OPUS
     type: parallel-corpus

@@ -3,7 +3,7 @@
   "created_at": "2026-09-25T11:21:10+00:00",
   "base_model": "alphaedge-ai/Qwen3.5-4B-bos-32768",
   "base_revision": "34a621915a6214ab9d28f74142840d8cd5bc0acb",
-  "dataset": "shaban2024/agentmujo-joint-01",
+  "dataset": "admiragic/bs-agent-joint-v01",
   "dataset_revision": "08560e43ae1020fb401266237bed6395d350ad1f",
   "training_config": "configs/training/kaggle_4b_joint04.yaml",
   "seed": 37,
@@ -15,7 +15,7 @@
     "model_name": "alphaedge-ai/Qwen3.5-4B-bos-32768",
     "model_revision": "34a621915a6214ab9d28f74142840d8cd5bc0acb",
     "base_adapter": "/kaggle/input/notebooks/admiragic/qwen35-4b-joint03/agentmujo-training/training/jobs/qwen35-4b-jt03-20260924-kaggle43/outputs/adapter",
-    "dataset": "shaban2024/agentmujo-joint-01",
+    "dataset": "admiragic/bs-agent-joint-v01",
     "dataset_revision": "08560e43ae1020fb401266237bed6395d350ad1f",
     "data_file": "data/joint_train_v0.29.jsonl",
     "split": "train",
@@ -48,7 +48,7 @@
     "loss_type": "nll",
     "seed": 37,
     "resume_from_checkpoint": null,
-    "eval_file": "hf://datasets/shaban2024/agentmujo-function-calling@09c6fb55cc9e9ba0b3d3c167b5b643800544f22e/splits/valid.jsonl",
+    "eval_file": "hf://datasets/admiragic/bs-agent-function-calling-v01@09c6fb55cc9e9ba0b3d3c167b5b643800544f22e/splits/valid.jsonl",
     "eval_steps": 15
   },
   "metrics": {

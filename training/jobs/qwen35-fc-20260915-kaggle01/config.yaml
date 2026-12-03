@@ -3,7 +3,7 @@
 mode: smoke
 model_name: alphaedge-ai/Qwen3.5-2B-bos-32768
 model_revision: 2f89b8332c352d01adebd88bba5d8a2f7adf8bd6  # pin: main 2026-05-20
-dataset: shaban2024/agentmujo-function-calling   # tiny split dovoljan za smoke
+dataset: admiragic/bs-agent-function-calling-v01   # tiny split dovoljan za smoke
 dataset_revision: null  # pinovati SHA prije prvog runa
 split: train
 max_samples: 32        # tiny subset — štedi kvotu

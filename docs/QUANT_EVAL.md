@@ -23,7 +23,7 @@
 | RAM (Ollama, CPU) | — | ~2 GB | deployment OK |
 
 Zaključak v0.1: bez kolapsa; blagi pad argumenata (1.0→0.8) unutar
-tolerancije za prvi release. Repo: `shaban2024/Qwen3.5-2B-BOS-Q8-NonThinking`
+tolerancije za prvi release. Repo: `admiragic/bh-agentmujo-1-2b-8q`
 (commit `4fc161c8`).
 
 ## Gate

@@ -13,7 +13,7 @@
     "base_adapter": "/scratch/<LUMI_PROJECT>/agentmujo/training/jobs/qwen35-9b-lumi-joint08/outputs/adapter",
     "data_file": "/scratch/<LUMI_PROJECT>/agentmujo/joint_9b_v46.jsonl",
     "dataset": "local",
-    "eval_file": "hf://datasets/shaban2024/agentmujo-function-calling@09c6fb55cc9e9ba0b3d3c167b5b643800544f22e/splits/valid.jsonl",
+    "eval_file": "hf://datasets/admiragic/bs-agent-function-calling-v01@09c6fb55cc9e9ba0b3d3c167b5b643800544f22e/splits/valid.jsonl",
     "eval_steps": 15,
     "experiment_id": "qwen35-9b-lumi-joint12",
     "gradient_accumulation_steps": 16,

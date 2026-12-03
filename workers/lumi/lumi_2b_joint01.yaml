@@ -8,7 +8,7 @@ mode: sft
 model_name: alphaedge-ai/Qwen3.5-2B-bos-32768
 model_revision: 2f89b8332c352d01adebd88bba5d8a2f7adf8bd6
 base_adapter: null
-dataset: shaban2024/agentmujo-joint-01
+dataset: admiragic/bs-agent-joint-v01
 dataset_revision: 667ce141c4605170746d0540b2ecb891e76e1c0f
 data_file: data/splits/joint_v0.40/train.jsonl
 split: train
@@ -34,5 +34,5 @@ optim: paged_adamw_8bit
 loss_type: nll
 seed: 37
 resume_from_checkpoint: null
-eval_file: hf://datasets/shaban2024/agentmujo-joint-01@667ce141c4605170746d0540b2ecb891e76e1c0f/data/splits/joint_v0.40/valid.jsonl
+eval_file: hf://datasets/admiragic/bs-agent-joint-v01@667ce141c4605170746d0540b2ecb891e76e1c0f/data/splits/joint_v0.40/valid.jsonl
 eval_steps: 500

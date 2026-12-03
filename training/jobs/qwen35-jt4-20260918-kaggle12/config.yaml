@@ -4,7 +4,7 @@ mode: sft
 model_name: alphaedge-ai/Qwen3.5-2B-bos-32768
 model_revision: 2f89b8332c352d01adebd88bba5d8a2f7adf8bd6
 base_adapter: /kaggle/input/notebooks/admiragic/qwen35-joint3/agentmujo-training/training/jobs/qwen35-jt3-20260918-kaggle11/outputs/adapter
-dataset: shaban2024/agentmujo-joint-01
+dataset: admiragic/bs-agent-joint-v01
 dataset_revision: 2420d3e2a99daf59ce4b57cf164bbd1bb9b78deb  # pinovano 2026-09-18
 data_file: data/joint_train_v0.4.jsonl  # eksplicitan fajl (repo ima više verzija)
 split: train

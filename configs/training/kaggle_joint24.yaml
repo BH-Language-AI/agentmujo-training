@@ -6,7 +6,7 @@ mode: sft
 model_name: alphaedge-ai/Qwen3.5-2B-bos-32768
 model_revision: 2f89b8332c352d01adebd88bba5d8a2f7adf8bd6
 base_adapter: /kaggle/input/notebooks/admiragic/qwen35-joint23/agentmujo-training/training/jobs/qwen35-jt23-20260922-kaggle31/outputs/adapter
-dataset: shaban2024/agentmujo-joint-01
+dataset: admiragic/bs-agent-joint-v01
 dataset_revision: 8c0b1ac0de4ad77691a83ac9d1b144439eb6cbb2  # joint_train_v0.22, 2026-09-23
 data_file: data/joint_train_v0.22.jsonl  # 1143: 410 FC (2x prio) + 280 AG + 280 BC + 40 THINK
 split: train
@@ -31,5 +31,5 @@ target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
 loss_type: nll
 seed: 27
 resume_from_checkpoint: null
-eval_file: hf://datasets/shaban2024/agentmujo-function-calling@09c6fb55cc9e9ba0b3d3c167b5b643800544f22e/splits/valid.jsonl
+eval_file: hf://datasets/admiragic/bs-agent-function-calling-v01@09c6fb55cc9e9ba0b3d3c167b5b643800544f22e/splits/valid.jsonl
 eval_steps: 15

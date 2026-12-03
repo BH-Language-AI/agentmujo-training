@@ -1,11 +1,11 @@
 # HF publishing workflow (v0.1 specifikacija — bez uploadanja dok gate ne prođe)
 #
-# Objavljeno 2026-09-15 (nalog shaban2024, gate zadovoljen za MVP datasetove):
-#   - https://huggingface.co/datasets/shaban2024/agentmujo-function-calling (v0.1.0, 36 uzoraka)
-#   - https://huggingface.co/datasets/shaban2024/agentmujo-agentic-terminal (v0.1.0, 15 tragova)
+# Objavljeno 2026-09-15 (nalog admiragic, gate zadovoljen za MVP datasetove):
+#   - https://huggingface.co/datasets/admiragic/bs-agent-function-calling-v01 (v0.1.0, 36 uzoraka)
+#   - https://huggingface.co/datasets/admiragic/bs-agent-terminal-v01 (v0.1.0, 15 tragova)
 # Rezervisano (prazno, puni se iz releasea):
-#   - https://huggingface.co/shaban2024/Qwen3.5-2B-BOS-Non-Thinking
-#   - https://huggingface.co/shaban2024/Qwen3.5-2B-BOS-Q8-NonThinking
+#   - https://huggingface.co/admiragic/bh-agentmujo-1-2b
+#   - https://huggingface.co/admiragic/bh-agentmujo-1-2b-8q
 #
 #   amj dataset publish --dataset agentmujo-function-calling --version 0.1.0
 #   amj model publish   --experiment amj-fc-sft-v0.1

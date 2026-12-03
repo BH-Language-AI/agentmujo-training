@@ -3,7 +3,7 @@
 mode: sft
 model_name: null  # POPUNITI artefaktom faze 1 (najbolji adapter/checkpoint)
 model_revision: null
-dataset: shaban2024/agentmujo-agentic-terminal
+dataset: admiragic/bs-agent-terminal-v01
 dataset_revision: null  # OBAVEZNO pinovati SHA prije runa
 split: train
 max_samples: null

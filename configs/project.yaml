@@ -3,13 +3,13 @@ project: agentmujo-training
 version: 0.1.0
 language_primary: bs-ijekavica
 github_repo: BH-Language-AI/agentmujo-training   # izvor istine za treninge; gamai-io je zastarjeli kanon i ne koristi se u workerima
-hf_org_or_user: shaban2024  # aktivan HF nalog (login 2026-09-15)
+hf_org_or_user: admiragic  # aktivan HF nalog (login 2026-09-15)
 hf_datasets:
-  - shaban2024/agentmujo-function-calling@af98997edc265e0392cae65ae4b4c616973d5328  # v0.1.0
-  - shaban2024/agentmujo-agentic-terminal@72e42d32fa5260efdb4c2a39963389729763db8e  # v0.1.0
+  - admiragic/bs-agent-function-calling-v01@af98997edc265e0392cae65ae4b4c616973d5328  # v0.1.0
+  - admiragic/bs-agent-terminal-v01@72e42d32fa5260efdb4c2a39963389729763db8e  # v0.1.0
 hf_models_reserved:  # postojeći prazni repoi od 2026-09-14, REUSE kao deployment mete
-  - shaban2024/Qwen3.5-2B-BOS-Non-Thinking
-  - shaban2024/Qwen3.5-2B-BOS-Q8-NonThinking
+  - admiragic/bh-agentmujo-1-2b
+  - admiragic/bh-agentmujo-1-2b-8q
 
 # Source of truth:
 #   GitHub -> kod, scheme, config, skripte, evaluacija, dokumentacija, testovi

@@ -92,10 +92,10 @@ Sigurnost: `SECURITY.md` · Publish: `docs/HF_PUBLISHING.md`
 
 - Dataseti: function-calling (1252) · agentic-terminal (541) ·
   bosnian-core (1118) · thinking (45) · dpo-01 (140 parova) ·
-  joint-01 (mixevi) · svi pod `shaban2024/agentmujo-*`
-- Modeli: [Q8 v0.5](https://huggingface.co/shaban2024/Qwen3.5-2B-BOS-Q8-NonThinking)
+  joint-01 (mixevi) · svi pod `admiragic/agentmujo-*`
+- Modeli: [Q8 v0.5](https://huggingface.co/admiragic/bh-agentmujo-1-2b-8q)
   (joint-23, gate 6W-2T; v0.4 backup) · think-profil ostaje v0.4 ·
-  [Non-Thinking full v0.1](https://huggingface.co/shaban2024/Qwen3.5-2B-BOS-Non-Thinking)
+  [Non-Thinking full v0.1](https://huggingface.co/admiragic/bh-agentmujo-1-2b)
 
 ---
 

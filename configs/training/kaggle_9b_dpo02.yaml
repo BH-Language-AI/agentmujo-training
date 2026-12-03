@@ -4,7 +4,7 @@ mode: dpo
 model_name: Qwen/Qwen3.5-9B
 model_revision: c20223623576
 base_adapter: /kaggle/input/notebooks/admiragic/qwen35-9b-r6405/agentmujo-training/training/jobs/qwen35-9b-r6405-20261007-kaggle64/outputs/adapter
-dataset: shaban2024/agentmujo-dpo-01
+dataset: admiragic/bs-agent-dpo-v01
 dataset_revision: 5db7c6edded2af77d893e980d3c3eb2b64c02bb1  # dpo_9b_v0.2, 27 format parova
 data_file: dpo_9b_v0.2.jsonl
 split: train

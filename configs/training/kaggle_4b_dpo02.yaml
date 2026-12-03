@@ -5,7 +5,7 @@ mode: dpo
 model_name: alphaedge-ai/Qwen3.5-4B-bos-32768
 model_revision: 34a621915a6214ab9d28f74142840d8cd5bc0acb
 base_adapter: /kaggle/input/notebooks/admiragic/qwen35-4b-dpo01/agentmujo-training/training/jobs/qwen35-4b-dpo01-20260927-kaggle48/outputs/adapter
-dataset: shaban2024/agentmujo-dpo-01
+dataset: admiragic/bs-agent-dpo-v01
 dataset_revision: 794332cf9eadf3b9dc0a312deef790ba390300ac  # dpo_v0.3, 2026-09-23
 data_file: dpo_v0.3.jsonl
 split: train
